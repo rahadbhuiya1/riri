@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>রিরির জন্য</title>
+<meta name="claude:search" content="A small Bangla birthday greeting page. The visitor taps to clear a blurry greeting, accepts a playful biryani offer, blows out a candle and reads a short letter.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f4ee;--ink:#173d32;--pink:#c73866;--paper:#fff;--leaf:#4c9a6a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10261f;--ink:#e4f3ea;--pink:#ff8fb1;--paper:#19352c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10261f;--ink:#e4f3ea;--pink:#ff8fb1;--paper:#19352c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1rem/1.75 'Hind Siliguri',sans-serif;text-align:center}
+section{max-width:26rem;margin:auto;padding:4rem 1.5rem;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2rem}
+h1,h2{font-family:'Baloo Da 2',sans-serif;line-height:1.35;margin:0}
+h1{font-size:2.8rem;color:var(--pink)}h2{font-size:1.7rem}p{margin:0}
+button{font:600 1.1rem 'Baloo Da 2',sans-serif;background:var(--pink);color:var(--bg);border:0;border-radius:2rem;padding:.7rem 1.8rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#greet{filter:blur(11px);transition:filter 1.6s}#greet.clear{filter:none}
+[hidden]{display:none!important}
+.candle{width:14px;height:70px;background:var(--pink);border-radius:4px;margin-top:2rem;position:relative}
+.flame{position:absolute;left:-3px;top:-34px;width:20px;height:30px;background:#ffb52e;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:f .5s infinite alternate}
+@keyframes f{to{transform:scale(.88,1.1) rotate(3deg)}}
+.out .flame{display:none}
+.cake{width:11rem;height:4rem;background:var(--leaf);border-radius:1rem 1rem .4rem .4rem;margin-top:-1.2rem}
+.letter{background:var(--paper);padding:1.8rem 1.4rem;border-radius:.4rem;text-align:left;display:grid;gap:1rem}
+.petal{position:fixed;top:-2rem;pointer-events:none;animation:d 4s linear forwards}
+@keyframes d{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<section>
+  <p>মিথিলা? উঁহু। আজ থেকে রিরি।</p>
+  <div id="greet" aria-live="polite"><h1>শুভ জন্মদিন,<br>রিরি 🌸</h1></div>
+  <p id="hint">ঝাপসা লাগছে? চশমাটা তো পরেন না।</p>
+  <button id="wear">চশমা পরুন 👓</button>
+</section>
+<section>
+  <h2>আজকের অফার</h2>
+  <p>বিড়ি না। বিরিয়ানি। 😅</p>
+  <button id="yes">অফার নিলাম</button>
+  <p id="ok" hidden>ঠিক আছে, এক প্লেট বিরিয়ানি পাওনা রইলো।</p>
+  <p>আর পড়তে বসে একটু নাটক করা আজকে পুরোপুরি মাফ।</p>
+</section>
+<section>
+  <h2>মোমবাতিটা নেভান</h2>
+  <p>আগে মনে মনে একটা কিছু চেয়ে নিন।</p>
+  <div class="candle" id="candle"><div class="flame"></div></div>
+  <div class="cake"></div>
+  <button id="blow">ফুঁ দিন</button>
+</section>
+<section>
+  <div class="letter">
+    <h2>রিরি,</h2>
+    <p>নামটা কেন দিলাম, জিজ্ঞেস করেছিলেন। বলেছিলাম, এমনিই ইচ্ছা হলো। ওটাই সত্যি। ডাকতে ভালো লাগে।</p>
+    <p>নতুন বছরে অনেক হাসবেন। সময়মতো ঘুমাবেন, সকালে তো উঠতে হয়। চশমাটা মাঝে মাঝে পরবেন।</p>
+    <p>শুভ জন্মদিন। 🌿</p>
+    <p>রাহাদ</p>
+  </div>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+function petals(){for(let i=0;i<24;i++){const p=document.createElement('span');p.className='petal';p.textContent=i%3?'🌸':'🍃';p.style.left=Math.random()*92+'vw';p.style.animationDelay=Math.random()*1.5+'s';document.body.append(p);setTimeout(()=>p.remove(),6000)}}
+$('wear').onclick=()=>{$('greet').classList.add('clear');$('wear').hidden=true;$('hint').textContent='এবার দেখা যাচ্ছে তো? নিচে নামুন।';petals()};
+$('yes').onclick=()=>{$('ok').hidden=false;$('yes').hidden=true};
+$('blow').onclick=()=>{$('candle').classList.add('out');$('blow').hidden=true;petals()};
+</script>
+</body>
+</html>
